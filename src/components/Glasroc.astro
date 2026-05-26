@@ -1,0 +1,190 @@
+---
+const diferenciais = [
+  {
+    titulo: 'Resistência ao fogo',
+    descricao: 'Núcleo reforçado com fibra de vidro que impede a propagação de chamas, atendendo às exigências de segurança para obras de alto padrão.',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path d="M14 3 C14 3 8 9 8 15 C8 18.31 10.69 21 14 21 C17.31 21 20 18.31 20 15 C20 9 14 3 14 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      <path d="M11 17 C11 15 12.5 13.5 14 12 C14 12 14 15 16 16 C16 17.65 15.1 19 14 19 C12.9 19 11 18.1 11 17Z" fill="currentColor"/>
+    </svg>`,
+  },
+  {
+    titulo: 'Alta durabilidade',
+    descricao: 'Placas com desempenho superior à drywall convencional em ambientes externos ou sujeitos a impactos, umidade e variações térmicas.',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path d="M14 4 L24 9 L24 19 L14 24 L4 19 L4 9 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      <path d="M9 14 L13 18 L20 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+  },
+  {
+    titulo: 'Fachadas e áreas externas',
+    descricao: 'Ideal para fachadas ventiladas, soffits e revestimentos externos, garantindo estética moderna e proteção contra as intempéries.',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect x="3" y="10" width="22" height="15" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M3 10 L14 3 L25 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="11" y="16" width="6" height="9" rx="1" fill="currentColor" opacity="0.5"/>
+    </svg>`,
+  },
+  {
+    titulo: 'Acabamento perfeito',
+    descricao: 'Superfície lisa e uniforme que aceita pintura, textura e revestimentos cerâmicos, entregando o acabamento sofisticado que obras de alto padrão exigem.',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect x="4" y="4" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M9 14 L13 18 L20 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+  },
+];
+---
+
+<section id="glasroc" style="background:var(--bg);overflow:hidden;">
+  <div style="max-width:1200px;margin:0 auto;">
+
+    <!-- Label + título -->
+    <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+      <p style="
+        color:var(--orange);font-family:'DM Sans',sans-serif;
+        font-size:0.85rem;font-weight:600;letter-spacing:0.1em;
+        text-transform:uppercase;margin-bottom:0.75rem;
+      ">Alto padrão</p>
+      <h2 style="
+        font-family:'Playfair Display',serif;
+        font-size:clamp(1.8rem,4vw,2.75rem);
+        font-weight:700;color:var(--text);
+        margin:0 0 0.75rem;line-height:1.15;
+      ">
+        Placas <span class="text-gradient-orange">Glasroc</span><br/>para obras de alto padrão
+      </h2>
+      <span class="orange-line" style="margin:0 auto;"></span>
+      <p style="
+        color:var(--text-secondary);font-family:'DM Sans',sans-serif;
+        font-size:1rem;max-width:560px;margin:1rem auto 0;line-height:1.7;
+      ">
+        A placa Glasroc é a escolha técnica para projetos que não abrem mão de segurança contra incêndio,
+        durabilidade e acabamento impecável em fachadas e áreas externas.
+      </p>
+    </div>
+
+    <!-- Layout: destaque visual + diferenciais -->
+    <div style="
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:4rem;align-items:center;
+    " class="glasroc-grid">
+
+      <!-- Painel visual / destaque -->
+      <div class="reveal">
+        <div style="
+          position:relative;border-radius:16px;overflow:hidden;
+          background:linear-gradient(135deg,#1a0a00 0%,#0d0d0d 60%);
+          border:1px solid var(--orange-border);
+          padding:3rem 2.5rem;
+          min-height:360px;
+          display:flex;flex-direction:column;justify-content:flex-end;
+        ">
+          <!-- Ícone de fogo grande decorativo -->
+          <div style="
+            position:absolute;top:50%;left:50%;
+            transform:translate(-50%,-60%);
+            opacity:0.08;
+          ">
+            <svg width="220" height="220" viewBox="0 0 100 100" fill="var(--orange)" aria-hidden="true">
+              <path d="M50 5 C50 5 20 30 20 55 C20 72 33 85 50 85 C67 85 80 72 80 55 C80 30 50 5 50 5Z"/>
+              <path d="M38 65 C38 55 44 48 50 40 C50 40 50 57 58 62 C58 68 54.5 74 50 74 C45.5 74 38 70 38 65Z" fill="white"/>
+            </svg>
+          </div>
+
+          <!-- Glow laranja -->
+          <div style="
+            position:absolute;inset:0;pointer-events:none;
+            background:radial-gradient(ellipse 70% 60% at 50% 40%, rgba(252,118,31,0.12) 0%, transparent 70%);
+          "></div>
+
+          <!-- Conteúdo do painel -->
+          <div style="position:relative;z-index:1;">
+            <div style="
+              display:inline-flex;align-items:center;gap:0.5rem;
+              background:rgba(252,118,31,0.15);border:1px solid rgba(252,118,31,0.3);
+              border-radius:6px;padding:0.35rem 0.75rem;margin-bottom:1.25rem;
+            ">
+              <svg width="14" height="14" viewBox="0 0 28 28" fill="#fc761f" aria-hidden="true">
+                <path d="M14 3 C14 3 8 9 8 15 C8 18.31 10.69 21 14 21 C17.31 21 20 18.31 20 15 C20 9 14 3 14 3Z"/>
+              </svg>
+              <span style="color:var(--orange);font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">
+                Certificação corta-fogo
+              </span>
+            </div>
+
+            <h3 style="
+              font-family:'Playfair Display',serif;
+              font-size:1.6rem;font-weight:700;
+              color:#fff;margin:0 0 0.75rem;line-height:1.2;
+            ">
+              Proteção contra fogo<br/>incorporada à estrutura
+            </h3>
+            <p style="
+              color:rgba(255,255,255,0.65);font-family:'DM Sans',sans-serif;
+              font-size:0.95rem;line-height:1.7;margin:0 0 1.5rem;max-width:340px;
+            ">
+              As placas Glasroc possuem núcleo de gesso com fibra de vidro que retarda a propagação
+              de chamas, sendo exigidas em projetos com laudo de segurança contra incêndio.
+            </p>
+
+            <a
+              href="https://wa.me/5566996798272?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20placas%20Glasroc."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-orange"
+              style="font-size:0.95rem;"
+            >
+              Consultar aplicação
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de diferenciais -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        {diferenciais.map((d) => (
+          <div class="reveal glasroc-item" style="
+            display:flex;gap:1rem;align-items:flex-start;
+            padding:1.25rem;border-radius:10px;
+            border:1px solid var(--orange-border);
+            background:var(--bg-card);
+            transition:border-color 0.3s,box-shadow 0.3s;
+          ">
+            <div style="
+              flex-shrink:0;color:var(--orange);
+              background:var(--orange-glow);
+              border-radius:8px;padding:0.5rem;
+              display:flex;align-items:center;justify-content:center;
+            " set:html={d.icon} />
+            <div>
+              <h4 style="
+                font-family:'DM Sans',sans-serif;font-size:0.95rem;
+                font-weight:600;color:var(--text);margin:0 0 0.3rem;
+              ">{d.titulo}</h4>
+              <p style="
+                color:var(--text-secondary);font-family:'DM Sans',sans-serif;
+                font-size:0.85rem;line-height:1.6;margin:0;
+              ">{d.descricao}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .glasroc-item:hover {
+    border-color: var(--orange);
+    box-shadow: 0 4px 20px var(--orange-glow);
+  }
+
+  @media (max-width: 768px) {
+    .glasroc-grid {
+      grid-template-columns: 1fr !important;
+      gap: 2rem !important;
+    }
+  }
+</style>

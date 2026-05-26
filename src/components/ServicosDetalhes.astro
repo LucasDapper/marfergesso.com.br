@@ -1,0 +1,352 @@
+---
+const servicos = [
+  {
+    id: 'forro-armado',
+    titulo: 'Forro Armado',
+    subtitulo: 'Estrutura robusta para grandes vãos',
+    descricao: 'O forro armado é a solução ideal para cobrir grandes áreas sem a necessidade de apoios intermediários. Utilizamos perfis galvanizados de alta resistência combinados com placas de gesso de qualidade superior, garantindo estabilidade, nivelamento perfeito e acabamento impecável.',
+    itens: ['Indicado para grandes vãos', 'Alta resistência estrutural', 'Nivelamento milimétrico', 'Acabamento liso ou texturizado'],
+    icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="28" width="32" height="4" rx="2" fill="currentColor"/><rect x="8" y="20" width="4" height="8" rx="2" fill="currentColor"/><rect x="18" y="16" width="4" height="12" rx="2" fill="currentColor"/><rect x="28" y="20" width="4" height="8" rx="2" fill="currentColor"/><path d="M6 20 L20 10 L34 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+    galeria: { tipo: 'single', imagens: [{ src: '/Forro_Armado_01.jpg', alt: 'Forro armado instalado com acabamento impecável' }] },
+  },
+  {
+    id: 'forro-estrutural',
+    titulo: 'Forro Estrutural',
+    subtitulo: 'Solução completa de alta resistência',
+    descricao: 'O forro estrutural combina uma armação reforçada com placas de gesso de maior espessura, sendo a escolha técnica para ambientes que demandam maior carga, passagem de dutos, instalações elétricas embutidas e isolamento acústico ou térmico eficiente.',
+    itens: ['Suporte para instalações embutidas', 'Isolamento acústico e térmico', 'Compatível com sistemas AVAC', 'Ideal para ambientes comerciais'],
+    icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="10" width="32" height="4" rx="2" fill="currentColor"/><rect x="4" y="26" width="32" height="4" rx="2" fill="currentColor"/><rect x="10" y="14" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="19" y="14" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="28" y="14" width="3" height="12" rx="1.5" fill="currentColor"/></svg>`,
+    galeria: { tipo: 'single', imagens: [{ src: '/Forro_Estruturado_01.png', alt: 'Forro estrutural com suporte para instalações' }] },
+  },
+  {
+    id: 'glasroc',
+    titulo: 'Fachadas em Glasroc',
+    subtitulo: 'Revestimento moderno para ambientes externos',
+    descricao: 'As placas Glasroc são a referência em revestimentos externos de alto desempenho. Fabricadas com gesso e fibra de vidro, oferecem resistência superior à umidade, ao fogo e aos impactos. Perfeitas para fachadas ventiladas, soffits e revestimentos de alto padrão.',
+    itens: ['Resistência ao fogo certificada', 'Alta durabilidade externa', 'Aceita pintura e revestimentos', 'Ideal para fachadas ventiladas'],
+    icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="4" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="6" y="6" width="13" height="13" rx="2" fill="currentColor" opacity="0.4"/><rect x="21" y="6" width="13" height="13" rx="2" fill="currentColor" opacity="0.7"/><rect x="6" y="21" width="13" height="13" rx="2" fill="currentColor" opacity="0.7"/><rect x="21" y="21" width="13" height="13" rx="2" fill="currentColor" opacity="0.4"/></svg>`,
+    galeria: {
+      tipo: 'grid',
+      imagens: [
+        { src: '/Fachada_Glastoc_01.png', alt: 'Fachada em Glasroc — visão frontal do revestimento externo' },
+        { src: '/Fachada_Glastoc_02.png', alt: 'Fachada em Glasroc — detalhe do acabamento e fixação' },
+      ],
+    },
+  },
+  {
+    id: 'drywall',
+    titulo: 'Paredes em Drywall',
+    subtitulo: 'Divisórias leves e rápidas',
+    descricao: 'O sistema Drywall é a solução mais eficiente para criar e reformar ambientes internos com velocidade, limpeza e precisão. As divisórias em gesso acartonado permitem embutir instalações elétricas e hidráulicas, além de proporcionar excelente isolamento acústico.',
+    itens: ['Execução até 3x mais rápida', 'Obra limpa e sem entulho', 'Instalações embutidas', 'Variedade de espessuras e tipos'],
+    icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="6" y="6" width="10" height="28" rx="2" fill="currentColor" opacity="0.6"/><rect x="18" y="6" width="4" height="28" rx="2" fill="currentColor"/><rect x="26" y="6" width="10" height="28" rx="2" fill="currentColor" opacity="0.6"/></svg>`,
+    galeria: {
+      tipo: 'grid',
+      imagens: [
+        { src: '/Parede_Drywall_01.jpg', alt: 'Parede em Drywall — divisória instalada com acabamento perfeito' },
+        { src: '/Parede_Drywall_02.png', alt: 'Parede em Drywall — detalhe da estrutura e placa' },
+      ],
+    },
+  },
+  {
+    id: 'sancas',
+    titulo: 'Sancas',
+    subtitulo: 'Molduras que transformam ambientes',
+    descricao: 'As sancas em gesso são o detalhe que eleva qualquer projeto arquitetônico. Executamos quatro modelos distintos, cada um com características próprias de iluminação e estética. A escolha do modelo certo muda completamente o resultado final do ambiente.',
+    itens: ['Sancas abertas, fechadas, invertidas e mistas', 'Integração com iluminação LED', 'Cantos 90° perfeitos', 'Acabamento afiado e preciso'],
+    icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 32 Q6 14 22 14 L34 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M6 36 Q6 10 26 10 L34 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4"/><circle cx="34" cy="14" r="3" fill="currentColor"/></svg>`,
+    galeria: { tipo: 'sancas' },
+  },
+  {
+    id: 'acabamentos',
+    titulo: 'Acabamentos em Gesso',
+    subtitulo: 'Detalhes que fazem a diferença',
+    descricao: 'Os acabamentos em gesso são a última camada que define a qualidade final de uma obra. Aplicamos reboco, massa corrida e texturas com precisão, deixando superfícies impecáveis prontas para pintura. Também realizamos reparos em gesso e correção de imperfeições.',
+    itens: ['Reboco e massa corrida', 'Texturas decorativas', 'Correção de imperfeições', 'Superfície pronta para pintura'],
+    icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 30 L22 8 L34 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 22 L30 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="8" r="2.5" fill="currentColor"/></svg>`,
+    galeria: { tipo: 'single', imagens: [{ src: '/Acabamentos_Forro.png', alt: 'Acabamento em gesso com superfície lisa e uniforme' }] },
+  },
+];
+
+const tiposSanca = [
+  {
+    nome: 'Sanca Aberta',
+    imagens: ['/Sanca_Aberta_01.png', '/Sanca_Aberta_02.png'],
+    descricao: 'O recuo é voltado para baixo, deixando a fita de LED visível. Gera iluminação indireta que se projeta suavemente sobre o ambiente. Indicada para salas, quartos e espaços que buscam um efeito de luz difuso e aconchegante.',
+  },
+  {
+    nome: 'Sanca Fechada',
+    imagens: ['/Sanca_Fechada_01.png', '/Sanca_Fechada_02.png'],
+    descricao: 'A luminária fica completamente oculta dentro da estrutura. A luz reflete no teto sem que a fonte seja visível, criando um efeito luxuoso e sofisticado. É a escolha mais elegante para ambientes de alto padrão.',
+  },
+  {
+    nome: 'Sanca Invertida',
+    imagens: ['/Sanca_Invertida_01.png', '/Sanca_Invertida_02.png'],
+    descricao: 'O recuo é voltado para cima, projetando a luz diretamente contra o teto e criando uma reflexão ampla e uniforme. Proporciona boa iluminação geral sem ofuscamento, sendo muito usada em escritórios e ambientes comerciais.',
+  },
+  {
+    nome: 'Sanca Mista',
+    imagens: ['/Sanca_Mista_01.png', '/Sanca_Mista_02.png'],
+    descricao: 'Combina elementos da sanca aberta e fechada na mesma peça, permitindo iluminação tanto direta quanto indireta simultaneamente. Versátil e moderna, é a escolha para projetos que querem versatilidade máxima de iluminação.',
+  },
+];
+---
+
+<div id="servicos">
+
+  <!-- Cabeçalho da seção -->
+  <section style="background:var(--bg-secondary);padding:4rem 2rem 3rem;">
+    <div style="max-width:1200px;margin:0 auto;text-align:center;" class="reveal">
+      <p style="color:var(--orange);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">
+        O que fazemos
+      </p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.75rem);font-weight:700;color:var(--text);margin:0 0 0.75rem;">
+        Nossos Serviços
+      </h2>
+      <span class="orange-line" style="margin:0 auto;"></span>
+      <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:1rem;max-width:520px;margin:1rem auto 0;line-height:1.7;">
+        Soluções completas em gesso e drywall para residências, comércios e indústrias em Sinop-MT.
+      </p>
+
+      <!-- Atalhos de navegação -->
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-top:2rem;">
+        {servicos.map(s => (
+          <a href={`#${s.id}`} style="
+            display:inline-block;padding:0.4rem 1rem;
+            border:1px solid var(--orange-border);border-radius:100px;
+            color:var(--text-secondary);font-family:'DM Sans',sans-serif;
+            font-size:0.85rem;text-decoration:none;transition:all 0.2s;
+            background:var(--bg-card);
+          "
+          onmouseover="this.style.borderColor='var(--orange)';this.style.color='var(--orange)'"
+          onmouseout="this.style.borderColor='var(--orange-border)';this.style.color='var(--text-secondary)'"
+          >{s.titulo}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Seções individuais por serviço -->
+  {servicos.map((s, i) => (
+    <section
+      id={s.id}
+      style={`background:${i % 2 === 0 ? 'var(--bg)' : 'var(--bg-secondary)'};padding:4.5rem 2rem;scroll-margin-top:80px;`}
+    >
+      <div style={`
+        max-width:1200px;margin:0 auto;
+        display:grid;grid-template-columns:1fr 1fr;
+        gap:4rem;align-items:${s.galeria.tipo === 'sancas' ? 'start' : 'center'};
+        ${i % 2 !== 0 ? 'direction:rtl;' : ''}
+      `} class="servico-grid">
+
+        <!-- Texto -->
+        <div class="reveal" style="direction:ltr;">
+          <div style="display:inline-flex;align-items:center;gap:0.6rem;color:var(--orange);margin-bottom:1.25rem;">
+            <span set:html={s.icon} />
+            <span style="font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">
+              {s.subtitulo}
+            </span>
+          </div>
+
+          <h3 style="
+            font-family:'Playfair Display',serif;
+            font-size:clamp(1.5rem,3vw,2.1rem);
+            font-weight:700;color:var(--text);
+            margin:0 0 0.75rem;line-height:1.2;
+          ">{s.titulo}</h3>
+
+          <span class="orange-line"></span>
+
+          <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:0.97rem;line-height:1.75;margin:1rem 0 1.5rem;">
+            {s.descricao}
+          </p>
+
+          <ul style="list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-direction:column;gap:0.6rem;">
+            {s.itens.map(item => (
+              <li style="display:flex;align-items:center;gap:0.6rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-secondary);">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="#fc761f" stroke-width="1.5"/>
+                  <path d="M5 8 L7 10 L11 6" stroke="#fc761f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={`https://wa.me/5566996798272?text=Olá!%20Tenho%20interesse%20em%20${encodeURIComponent(s.titulo)}.`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-orange"
+            style="font-size:0.95rem;"
+          >
+            Solicitar orçamento
+          </a>
+        </div>
+
+        <!-- Galeria -->
+        <div class="reveal" style="direction:ltr;">
+
+          {/* Imagem única */}
+          {s.galeria.tipo === 'single' && (
+            <div style="border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.2);border:1px solid var(--orange-border);">
+              <img
+                src={s.galeria.imagens?.[0].src}
+                alt={s.galeria.imagens?.[0].alt}
+                style="width:100%;height:340px;object-fit:cover;display:block;"
+                loading="lazy"
+              />
+            </div>
+          )}
+
+          {/* Grid de 2 imagens */}
+          {s.galeria.tipo === 'grid' && (
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              {s.galeria.imagens?.map((img, idx) => (
+                <div style={`
+                  border-radius:12px;overflow:hidden;
+                  box-shadow:0 4px 24px rgba(0,0,0,0.15);
+                  border:1px solid var(--orange-border);
+                  ${idx === 0 ? 'grid-row: span 1;' : ''}
+                `}>
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    style="width:100%;height:200px;object-fit:cover;display:block;"
+                    loading="lazy"
+                  />
+                  <div style="
+                    padding:0.6rem 0.75rem;
+                    background:var(--bg-card);
+                    font-family:'DM Sans',sans-serif;
+                    font-size:0.75rem;color:var(--text-secondary);
+                    line-height:1.4;
+                  ">{img.alt}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Sancas: mini-grid 2x2 */}
+          {s.galeria.tipo === 'sancas' && (
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              {tiposSanca.map(tipo => (
+                <div style="
+                  border-radius:12px;overflow:hidden;
+                  border:1px solid var(--orange-border);
+                  background:var(--bg-card);
+                  box-shadow:0 4px 20px rgba(0,0,0,0.12);
+                ">
+                  <div style="position:relative;overflow:hidden;">
+                    <img
+                      src={tipo.imagens[0]}
+                      alt={`${tipo.nome} — exemplo de aplicação`}
+                      style="width:100%;height:130px;object-fit:cover;display:block;"
+                      loading="lazy"
+                    />
+                    <div style="
+                      position:absolute;bottom:0;left:0;right:0;
+                      background:linear-gradient(transparent,rgba(0,0,0,0.65));
+                      padding:0.5rem 0.65rem 0.4rem;
+                    ">
+                      <span style="
+                        font-family:'DM Sans',sans-serif;font-size:0.75rem;
+                        font-weight:700;color:#fff;letter-spacing:0.02em;
+                      ">{tipo.nome}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+        </div>
+      </div>
+
+      {/* Bloco expandido de tipos de sanca */}
+      {s.galeria.tipo === 'sancas' && (
+        <div style="max-width:1200px;margin:3.5rem auto 0;" class="reveal">
+          <div style="
+            border-top:1px solid var(--orange-border);
+            padding-top:3rem;
+          ">
+            <p style="
+              color:var(--orange);font-family:'DM Sans',sans-serif;
+              font-size:0.82rem;font-weight:600;letter-spacing:0.1em;
+              text-transform:uppercase;margin-bottom:0.75rem;text-align:center;
+            ">Conheça cada modelo</p>
+            <h4 style="
+              font-family:'Playfair Display',serif;font-size:1.6rem;
+              font-weight:700;color:var(--text);text-align:center;margin:0 0 2.5rem;
+            ">Os quatro tipos de sanca</h4>
+
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;" class="sancas-tipos-grid">
+              {tiposSanca.map(tipo => (
+                <div style="
+                  background:var(--bg-card);
+                  border:1px solid var(--orange-border);
+                  border-radius:14px;overflow:hidden;
+                  transition:box-shadow 0.3s,border-color 0.3s;
+                " class="sanca-tipo-card">
+                  <!-- Duas imagens lado a lado -->
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--orange-border);">
+                    {tipo.imagens.map((img, idx) => (
+                      <img
+                        src={img}
+                        alt={`${tipo.nome} — foto ${idx + 1}`}
+                        style="width:100%;height:160px;object-fit:cover;display:block;"
+                        loading="lazy"
+                      />
+                    ))}
+                  </div>
+                  <!-- Texto -->
+                  <div style="padding:1.25rem 1.5rem 1.5rem;">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;">
+                      <span style="
+                        display:inline-block;width:8px;height:8px;
+                        border-radius:50%;background:var(--orange);flex-shrink:0;
+                      "></span>
+                      <h5 style="
+                        font-family:'Playfair Display',serif;font-size:1.05rem;
+                        font-weight:700;color:var(--text);margin:0;
+                      ">{tipo.nome}</h5>
+                    </div>
+                    <p style="
+                      font-family:'DM Sans',sans-serif;font-size:0.88rem;
+                      color:var(--text-secondary);line-height:1.65;margin:0;
+                    ">{tipo.descricao}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  ))}
+</div>
+
+<style>
+  .servico-grid {
+    direction: ltr;
+  }
+
+  .sanca-tipo-card:hover {
+    box-shadow: 0 8px 32px var(--orange-glow);
+    border-color: var(--orange);
+  }
+
+  @media (max-width: 900px) {
+    .sancas-tipos-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .servico-grid {
+      grid-template-columns: 1fr !important;
+      direction: ltr !important;
+      gap: 2rem !important;
+    }
+  }
+</style>

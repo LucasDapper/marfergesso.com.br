@@ -1,0 +1,196 @@
+---
+const depoimentos = [
+  {
+    nome: 'Carlos Mendes',
+    local: 'Sinop - MT',
+    servico: 'Forro Armado',
+    estrelas: 5,
+    resumo: 'Resultado impecável no forro da minha loja.',
+    texto: 'Contratei a Marfer Gesso para instalar o forro armado na minha loja e o resultado foi incrível. A equipe chegou no horário combinado, trabalhou com muita organização e entregou antes do prazo. O nivelamento ficou perfeito e o acabamento superou minhas expectativas. Recomendo sem hesitar.',
+    iniciais: 'CM',
+    cor: '#fc761f',
+  },
+  {
+    nome: 'Ana Paula Rodrigues',
+    local: 'Sinop - MT',
+    servico: 'Paredes em Drywall',
+    estrelas: 5,
+    resumo: 'Reforma do escritório em tempo recorde.',
+    texto: 'Precisava dividir meu escritório em duas salas com urgência. A Marfer Gesso fez todo o serviço de drywall em dois dias, com obra limpa, sem bagunça. As paredes ficaram retas, o acabamento ficou liso e já pintei na semana seguinte. Profissionais de verdade.',
+    iniciais: 'AP',
+    cor: '#e8651a',
+  },
+  {
+    nome: 'Roberto Alves',
+    local: 'Sinop - MT',
+    servico: 'Sancas e Acabamentos',
+    estrelas: 5,
+    resumo: 'As sancas transformaram completamente a sala.',
+    texto: 'Pedi as sancas com recuo para fita de LED e o resultado foi de revista. Os cantos ficaram a 90° exatos, sem nenhuma irregularidade. Aproveitei e pedi o acabamento geral da casa, que também ficou impecável. O preço foi justo e o atendimento desde o orçamento foi muito bom.',
+    iniciais: 'RA',
+    cor: '#d4580e',
+  },
+  {
+    nome: 'Fernanda Lima',
+    local: 'Sinop - MT',
+    servico: 'Fachada em Glasroc',
+    estrelas: 5,
+    resumo: 'Fachada moderna que valorizou muito o imóvel.',
+    texto: 'Fizemos a fachada do nosso prédio comercial com as placas Glasroc e o efeito final foi exatamente o que queríamos: moderno, limpo e resistente. A equipe explicou todos os detalhes técnicos, foi muito transparente com os prazos e entregou um serviço de altíssima qualidade.',
+    iniciais: 'FL',
+    cor: '#b84d0a',
+  },
+];
+---
+
+<section id="depoimentos" style="background:var(--bg-secondary);padding:5rem 2rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+
+    <!-- Cabeçalho -->
+    <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+      <p style="color:var(--orange);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">
+        Satisfação garantida
+      </p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.75rem);font-weight:700;color:var(--text);margin:0 0 0.75rem;">
+        O que dizem nossos clientes
+      </h2>
+      <span class="orange-line" style="margin:0 auto;"></span>
+      <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:1rem;max-width:480px;margin:1rem auto 0;line-height:1.7;">
+        Clique em um depoimento para ler a experiência completa.
+      </p>
+    </div>
+
+    <!-- Grid de cards -->
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.25rem;
+    ">
+      {depoimentos.map((d, i) => (
+        <div
+          class="reveal dep-card"
+          data-index={i}
+          onclick="toggleDep(this)"
+          style="
+            background:var(--bg-card);
+            border:1px solid var(--orange-border);
+            border-radius:14px;
+            overflow:hidden;
+            cursor:pointer;
+            transition:border-color 0.3s,box-shadow 0.3s;
+            user-select:none;
+          "
+        >
+          <!-- Header sempre visível -->
+          <div style="padding:1.5rem 1.5rem 1.25rem;display:flex;flex-direction:column;gap:0.9rem;">
+
+            <!-- Topo: avatar + nome + seta -->
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <div style={`
+                width:44px;height:44px;border-radius:50%;
+                background:${d.cor};
+                display:flex;align-items:center;justify-content:center;
+                font-family:'DM Sans',sans-serif;font-weight:700;
+                font-size:0.9rem;color:#fff;flex-shrink:0;
+              `}>{d.iniciais}</div>
+
+              <div style="flex:1;min-width:0;">
+                <p style="font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.95rem;color:var(--text);margin:0 0 0.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  {d.nome}
+                </p>
+                <p style="font-family:'DM Sans',sans-serif;font-size:0.78rem;color:var(--text-secondary);margin:0;">
+                  {d.local}
+                </p>
+              </div>
+
+              <svg class="dep-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex-shrink:0;transition:transform 0.35s ease;">
+                <path d="M4.5 6.75 L9 11.25 L13.5 6.75" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- Estrelas -->
+            <div style="display:flex;gap:2px;" aria-label={`${d.estrelas} estrelas`}>
+              {Array.from({ length: d.estrelas }).map(() => (
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="#fc761f" aria-hidden="true">
+                  <path d="M7.5 1 L9.18 5.27 L13.8 5.67 L10.35 8.62 L11.45 13.1 L7.5 10.77 L3.55 13.1 L4.65 8.62 L1.2 5.67 L5.82 5.27 Z"/>
+                </svg>
+              ))}
+            </div>
+
+            <!-- Tag de serviço + resumo -->
+            <div>
+              <span style="
+                display:inline-block;
+                background:var(--orange-glow);
+                border:1px solid var(--orange-border);
+                border-radius:4px;
+                padding:0.15rem 0.55rem;
+                font-family:'DM Sans',sans-serif;
+                font-size:0.73rem;font-weight:600;
+                color:var(--orange);
+                margin-bottom:0.5rem;
+                letter-spacing:0.03em;
+              ">{d.servico}</span>
+              <p style="font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;color:var(--text);margin:0;line-height:1.4;">
+                "{d.resumo}"
+              </p>
+            </div>
+          </div>
+
+          <!-- Corpo expansível -->
+          <div class="dep-body" style="
+            max-height:0;overflow:hidden;
+            transition:max-height 0.4s ease;
+          ">
+            <div style="
+              padding:0 1.5rem 1.5rem;
+              border-top:1px solid var(--orange-border);
+            ">
+              <p style="
+                font-family:'DM Sans',sans-serif;font-size:0.9rem;
+                color:var(--text-secondary);line-height:1.75;
+                margin:1.25rem 0 0;
+              ">"{d.texto}"</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .dep-card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 6px 28px var(--orange-glow);
+  }
+
+  .dep-card.open {
+    border-color: var(--orange);
+    box-shadow: 0 8px 32px var(--orange-glow);
+  }
+
+  .dep-card.open .dep-chevron {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script is:inline>
+  function toggleDep(card) {
+    const body = card.querySelector('.dep-body');
+    const isOpen = card.classList.contains('open');
+
+    /* fecha todos */
+    document.querySelectorAll('.dep-card.open').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.dep-body').style.maxHeight = '0';
+    });
+
+    /* abre o clicado, se estava fechado */
+    if (!isOpen) {
+      card.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+</script>

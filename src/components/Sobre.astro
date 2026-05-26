@@ -1,0 +1,182 @@
+---
+const numeros = [
+  { valor: '2',    sufixo: 'anos', label: 'no mercado' },
+  { valor: '100%', sufixo: '',    label: 'comprometimento' },
+  { valor: 'Alto', sufixo: '',    label: 'padrão de execução' },
+];
+
+const diferenciais = [
+  {
+    titulo: 'Cumprimento de Prazos',
+    descricao: 'Cada projeto tem um cronograma claro e nós o respeitamos. Entregamos no prazo combinado porque sabemos que obra parada custa caro.',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2"/>
+      <path d="M14 8 L14 14 L18 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+  },
+  {
+    titulo: 'Atendimento Personalizado',
+    descricao: 'Não existe projeto igual. Ouvimos cada cliente, entendemos o espaço e propomos a solução técnica mais adequada para aquele ambiente específico.',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path d="M5 23 C5 18 8 15 14 15 C20 15 23 18 23 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="14" cy="9" r="5" stroke="currentColor" stroke-width="2"/>
+    </svg>`,
+  },
+  {
+    titulo: 'Nível de Detalhe Elevado',
+    descricao: 'Do caimento do forro aos cantos das sancas, cada milímetro importa. Nosso padrão de acabamento é o que distingue uma obra boa de uma obra impecável.',
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path d="M4 20 L10 14 L15 19 L22 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="22" cy="8" r="2.5" fill="currentColor"/>
+    </svg>`,
+  },
+];
+---
+
+<section id="sobre" style="background:var(--bg);padding:5rem 2rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+
+    <!-- Cabeçalho -->
+    <div class="reveal" style="
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:4rem;align-items:start;margin-bottom:4rem;
+    " id="sobre-header">
+
+      <!-- Coluna esquerda: história -->
+      <div>
+        <p style="color:var(--orange);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">
+          Nossa história
+        </p>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--text);margin:0 0 0.75rem;line-height:1.15;">
+          Nascemos para transformar ambientes com precisão
+        </h2>
+        <span class="orange-line"></span>
+      </div>
+
+      <!-- Coluna direita: texto corrido -->
+      <div style="padding-top:0.25rem;">
+        <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.8;margin:0 0 1.25rem;">
+          A <strong style="color:var(--text);font-weight:600;">Marfer Gesso</strong> nasceu da paixão por execução bem-feita. Há dois anos começamos nossa jornada em Sinop, Mato Grosso, com um propósito claro: ser a referência em gesso e drywall para quem não abre mão de qualidade.
+        </p>
+        <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.8;margin:0 0 1.5rem;">
+          Em pouco tempo, nossa marca passou a estar presente nas melhores obras da região. Residências de alto padrão, espaços comerciais sofisticados e projetos que exigem o que há de melhor em técnica e acabamento. É nesse nível que a Marfer Gesso opera todos os dias.
+        </p>
+
+        <!-- Destaque: referência em alto padrão -->
+        <div style="
+          display:flex;align-items:center;gap:0.85rem;
+          background:var(--orange-glow);
+          border-left:3px solid var(--orange);
+          border-radius:0 10px 10px 0;
+          padding:1rem 1.25rem;
+        ">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <p style="font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;color:var(--text);margin:0;line-height:1.4;">
+            Referência em obras de alto padrão em Sinop e região.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Números -->
+    <div class="reveal" style="
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:1.5rem;margin-bottom:3.5rem;
+    " id="sobre-numeros">
+      {numeros.map((n) => (
+        <div style="
+          text-align:center;
+          border:1px solid var(--orange-border);
+          border-radius:14px;
+          padding:2rem 1rem;
+          background:var(--bg-card);
+          transition:border-color 0.3s,box-shadow 0.3s;
+        " class="numero-card">
+          <p style="
+            font-family:'Playfair Display',serif;
+            font-size:2.8rem;font-weight:900;
+            color:var(--orange);margin:0;line-height:1;
+          ">
+            {n.valor}<span style="font-size:1.4rem;">{n.sufixo}</span>
+          </p>
+          <p style="font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text-secondary);margin:0.5rem 0 0;letter-spacing:0.02em;">
+            {n.label}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Texto de reforço + diferenciais -->
+    <div style="
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:4rem;align-items:start;
+    " id="sobre-diferenciais">
+
+      <!-- Texto complementar -->
+      <div class="reveal">
+        <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.8;margin:0 0 1.25rem;">
+          Cada obra é tratada como única. Antes de qualquer serviço, visitamos o espaço, ouvimos o cliente e elaboramos uma solução personalizada. Acreditamos que o melhor projeto é aquele feito sob medida para quem vai viver naquele ambiente.
+        </p>
+        <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.8;margin:0 0 2rem;">
+          Seja um forro, uma sanca com iluminação indireta, uma fachada em Glasroc ou uma parede em drywall, o nível de detalhe aplicado é sempre o mesmo: o mais alto possível.
+        </p>
+        <a
+          href="https://wa.me/5566996798272?text=Olá!%20Gostaria%20de%20conhecer%20mais%20sobre%20a%20Marfer%20Gesso."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-orange"
+        >
+          Conheça nosso trabalho
+        </a>
+      </div>
+
+      <!-- Diferenciais -->
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        {diferenciais.map((d) => (
+          <div class="reveal diferencial-card" style="
+            display:flex;gap:1rem;align-items:flex-start;
+            background:var(--bg-card);
+            border:1px solid var(--orange-border);
+            border-radius:12px;padding:1.25rem;
+            transition:box-shadow 0.3s,border-color 0.3s;
+          ">
+            <div style="
+              flex-shrink:0;color:var(--orange);
+              background:var(--orange-glow);
+              border-radius:8px;padding:0.55rem;
+              display:flex;align-items:center;justify-content:center;
+            " set:html={d.icon} />
+            <div>
+              <h3 style="font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;color:var(--text);margin:0 0 0.3rem;">
+                {d.titulo}
+              </h3>
+              <p style="color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:0.85rem;line-height:1.6;margin:0;">
+                {d.descricao}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .diferencial-card:hover,
+  .numero-card:hover {
+    box-shadow: 0 6px 28px var(--orange-glow);
+    border-color: var(--orange);
+  }
+
+  @media (max-width: 768px) {
+    #sobre-header,
+    #sobre-numeros,
+    #sobre-diferenciais {
+      grid-template-columns: 1fr !important;
+      gap: 2rem !important;
+    }
+  }
+</style>
